@@ -126,7 +126,17 @@ footer a{color:var(--ink);font-weight:700}
 .opt{height:48px;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:0 4px;font-size:17px;font-weight:700;white-space:nowrap}
 .opt.sel{background:var(--gold);font-weight:900;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
 .note{font-size:15px;color:var(--muted);margin-top:6px}
-#closeSet{min-width:200px}
+/* settings panel */
+.set-box{display:flex;flex-direction:column;padding:0;overflow:hidden;width:min(660px,100%);max-height:92vh;max-height:92dvh;text-align:left}
+.set-head{padding:18px 22px 10px;text-align:center}
+.set-head h3{margin:0}
+.set-head p{margin:4px 0 0;font-size:15px;color:var(--muted)}
+.set-body{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:4px 20px 12px;flex:1;min-height:0}
+.set-row{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:12px 14px 14px;margin:12px 0}
+.set-row .slbl{margin-bottom:10px}
+.set-foot{display:grid;grid-template-columns:1fr 1.6fr;gap:12px;padding:12px 20px calc(16px + env(safe-area-inset-bottom));border-top:3px dashed rgba(74,51,38,.25);background:var(--card)}
+.set-foot .btn{width:100%}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
 
 /* ---------- responsive ---------- */
 @media (max-width:1100px){ .grid{grid-template-columns:repeat(3,1fr)} }
@@ -152,6 +162,18 @@ footer a{color:var(--ink);font-weight:700}
   .grid{grid-template-columns:repeat(2,1fr);gap:14px}
   .lv .nm{font-size:19px;height:38px}
 }
+@media (max-width:640px) and (orientation:portrait){
+  #mSet{align-items:flex-end;padding:0}
+  #mSet .set-box{width:100%;max-height:88vh;max-height:88dvh;border-radius:26px 26px 0 0;border-bottom:none;box-shadow:none;animation:sheet .25s ease-out}
+  .set-head{padding:10px 18px 8px}
+  .set-head::before{content:"";display:block;width:56px;height:6px;border-radius:3px;background:rgba(74,51,38,.3);margin:0 auto 10px}
+  .set-head h3{font-size:24px}
+  .set-body{padding:2px 14px 10px}
+  .set-row{padding:10px 12px 12px;margin:10px 0}
+  .set-row .slbl{font-size:17px}
+  .opt{height:44px;font-size:16px}
+  .set-foot{padding:10px 14px calc(12px + env(safe-area-inset-bottom))}
+}
 @media (max-height:520px) and (orientation:landscape){
   :root{--h:40px; --bw:3px}
   .btn,.chip{font-size:15px;padding:0 12px;gap:4px;box-shadow:0 3px 0 var(--ink)}
@@ -163,7 +185,53 @@ footer a{color:var(--ink);font-weight:700}
   #stage{padding:4px 8px 10px;gap:10px}
   .lab{height:22px;font-size:12px;padding:0 9px;margin:0 0 3px 6px}
   #game footer{padding:4px 8px 6px;font-size:12px}
+  /* home in landscape phone: compact hero, five cards per row */
+  #home{padding:10px 12px 0}
+  .hero{padding:32px 18px 12px;gap:16px;flex-wrap:nowrap;border-radius:22px}
+  .hero::before{height:18px}
+  .hero .logo{width:54px;height:54px}
+  .hero .txt{min-width:0}
+  .title{font-size:34px;letter-spacing:3px;-webkit-text-stroke:2px var(--ink);text-shadow:3px 3px 0 var(--ink)}
+  .subtitle{font-size:14px;margin-top:4px}
+  .hero .side{min-width:250px;gap:8px}
+  .summary span{font-size:13px;padding:3px 6px;border-radius:10px}
+  .prog{font-size:14px}
+  .prog .barw{height:14px}
+  .section{margin-top:14px}
+  .sec-head{margin-bottom:10px}
+  .ribbon{height:36px;font-size:17px;padding:0 14px;border-width:3px;box-shadow:0 3px 0 var(--ink)}
+  .sec-head .stars{font-size:17px}
+  .grid{grid-template-columns:repeat(5,1fr);gap:12px}
+  .lv{padding:5px;border-radius:16px;border-width:3px;box-shadow:0 4px 0 var(--ink)}
+  .lv svg{border-radius:10px;border-width:2px}
+  .lv .nm{font-size:15px;height:28px}
+  .lv .no,.lv .done{width:30px;height:30px;font-size:14px;top:-9px;border-width:3px}
+  .lv .no{left:-9px} .lv .done{right:-9px}
+  footer{padding:12px 10px 10px}
+  /* dialogs */
+  .modal{padding:8px}
+  .box{padding:14px 18px 16px;border-radius:22px}
+  .box h3{font-size:24px;margin:2px 0 6px}
+  .box p{font-size:17px}
+  .big-emoji{font-size:42px}
+  .box .actions{margin-top:12px}
+  .set-box{width:min(960px,96vw);max-height:94vh;max-height:94dvh;padding:0}
+  .set-head{padding:10px 18px 6px;display:flex;align-items:baseline;justify-content:center;gap:14px}
+  .set-head p{font-size:13px}
+  .set-body{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:4px 14px 10px}
+  .set-row{margin:0;padding:8px 10px 10px}
+  .set-row .slbl{font-size:16px;margin-bottom:6px}
+  .opt{height:38px;font-size:14px;padding:0 2px}
+  .note{font-size:12px;margin-top:4px}
+  .set-foot{padding:8px 14px 10px}
 }
+/* keep everything clear of notches and rounded screen corners */
+.bar{padding-left:max(var(--edge,14px), env(safe-area-inset-left));padding-right:max(var(--edge,14px), env(safe-area-inset-right))}
+#stage{padding-left:max(var(--edge,14px), env(safe-area-inset-left));padding-right:max(var(--edge,14px), env(safe-area-inset-right))}
+#home{padding-left:max(var(--edge,18px), env(safe-area-inset-left));padding-right:max(var(--edge,18px), env(safe-area-inset-right))}
+.modal{padding-left:max(8px, env(safe-area-inset-left));padding-right:max(8px, env(safe-area-inset-right))}
+@media (max-width:640px){ :root{--edge:8px} }
+@media (max-height:520px) and (orientation:landscape){ :root{--edge:22px} .bar{padding-top:8px} }
 </style>
 </head>
 <body>
@@ -224,10 +292,10 @@ footer a{color:var(--ink);font-weight:700}
 </section>
 
 <!-- ================= MODALS ================= -->
-<div class="modal" id="mSet"><div class="box">
-  <h3>⚙️ 遊戲設定</h3>
-  <div id="setRows"></div>
-  <div class="actions"><button class="btn primary" id="closeSet">完成</button></div>
+<div class="modal" id="mSet"><div class="box set-box">
+  <div class="set-head"><h3>⚙️ 遊戲設定</h3><p>設定會自動記住，下次打開不用重設</p></div>
+  <div class="set-body" id="setRows"></div>
+  <div class="set-foot"><button class="btn" id="resetSet">↺ 恢復預設</button><button class="btn primary" id="closeSet">✓ 完成</button></div>
 </div></div>
 
 <div class="modal" id="mResult"><div class="box">
@@ -272,8 +340,7 @@ function renderSet(){
     const row = document.createElement('div'); row.className = 'set-row';
     row.innerHTML = `<div class="slbl">${d.label}</div><div class="opts"></div>${d.note?`<div class="note">${d.note}</div>`:''}`;
     const o = row.querySelector('.opts');
-    const cols = window.innerWidth < 520 ? Math.min(d.opts.length, 3) : d.opts.length;
-    o.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+    o.dataset.n = d.opts.length;
     d.opts.forEach(([v,t]) => {
       const b = document.createElement('button'); b.className = 'opt' + (S[d.key]==v?' sel':''); b.textContent = t;
       b.onclick = () => { S[d.key] = v; saveSet(); renderSet(); renderSummary(); };
@@ -281,6 +348,7 @@ function renderSet(){
     });
     box.appendChild(row);
   });
+  fitOpts();
 }
 let cleared = {};
 try{ cleared = JSON.parse(localStorage.getItem('spotdiff_clear')||'{}') }catch(e){}
@@ -501,7 +569,19 @@ function goHome(){ closeModals(); clearInterval(tick); G = null; $('pausecover')
 function closeModals(){ document.querySelectorAll('.modal').forEach(m => m.classList.remove('on')); }
 document.addEventListener('visibilitychange', () => { if(document.hidden && G && !G.over && !G.paused) pause(); });
 
-$('openSet').onclick = () => { renderSet(); $('mSet').classList.add('on'); };
+$('openSet').onclick = () => { $('mSet').classList.add('on'); renderSet(); };
+$('resetSet').onclick = () => { SET_DEF.forEach(d => S[d.key] = d.def); saveSet(); renderSet(); renderSummary(); };
+function fitOpts(){
+  // balanced option columns: never leave a single lonely option on its own line
+  document.querySelectorAll('#setRows .opts').forEach(o => {
+    const land = matchMedia('(max-height:520px) and (orientation:landscape)').matches;
+    const n = +o.dataset.n, w = o.clientWidth, minW = land ? 54 : 84;
+    const max = Math.max(1, Math.floor((w + 8) / (minW + 8)));
+    const cols = n <= max ? n : Math.ceil(n / Math.ceil(n / max));
+    o.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+  });
+}
+window.addEventListener('resize', () => { if($('mSet').classList.contains('on')) fitOpts(); });
 $('closeSet').onclick = closeModals;
 
 /* ---------- responsive layout: side by side or stacked, whichever is bigger ---------- */
